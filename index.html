@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz um ano!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffeef2, #ffd6de);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    background: #ff4d6d;
+    color: white;
+    padding: 25px;
+    font-size: 32px;
+}
+
+/* TEXTO */
+.nome { font-size: 28px; }
+.timer { font-size: 22px; }
+
+/* CARDS */
+.card {
+    background: white;
+    margin: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* ZOOM */
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+.card img:hover {
+    transform: scale(1.1);
+}
+
+/* TITULO */
+.card h2 {
+    color: #ff4d6d;
+}
+
+/* MENSAGEM */
+#mensagem {
+    display: none;
+    padding: 40px;
+}
+
+.texto {
+    font-size: 40px;
+    color: #ff4d6d;
+}
+
+/* BOTÃO */
+.voltar {
+    margin-top: 30px;
+    padding: 10px 20px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+/* 💖 CORAÇÕES */
+.heart {
+    position: fixed;
+    bottom: 0;
+    color: #ff4d6d;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+    from {transform: translateY(0);}
+    to {transform: translateY(-100vh);}
+}
+
+/* ✨ BRILHOS */
+.sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: brilho 3s linear infinite;
+}
+
+@keyframes brilho {
+    0% {transform: translateY(0); opacity: 0;}
+    50% {opacity: 1;}
+    100% {transform: translateY(-100vh); opacity: 0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>💖 FELIZ UM ANO! 💖</header>
+<div class="nome">Para você, Suzana ❤️</div>
+<div class="timer" id="contador"></div>
+
+<div id="home">
+
+<div class="card" onclick="abrirMensagem('msg1')">
+    <img src="foto1.jpg">
+    <h2>Nosso amor 💕</h2>
+</div>
+
+<div class="card" onclick="abrirMensagem('msg2')">
+    <img src="foto2.jpg">
+    <h2>Momentos especiais ✨</h2>
+</div>
+
+<div class="card" onclick="abrirMensagem('msg3')">
+    <img src="foto3.jpg">
+    <h2>Seu jeitinho 😍</h2>
+</div>
+
+<div class="card" onclick="abrirMensagem('msg4')">
+    <img src="foto4.jpg">
+    <h2>Nosso futuro 💍</h2>
+</div>
+
+</div>
+
+<div id="mensagem">
+    <div class="texto" id="texto"></div>
+    <button class="voltar" onclick="voltar()">← Voltar</button>
+</div>
+
+<audio id="musica" loop>
+    <source src="justin.mp3">
+</audio>
+
+<script>
+// música começa no primeiro clique
+document.body.addEventListener("click", () => {
+    document.getElementById("musica").play();
+}, { once: true });
+
+// CONTADOR
+const dataInicio = new Date("2025-05-25");
+setInterval(() => {
+    const agora = new Date();
+    const diff = agora - dataInicio;
+    const dias = Math.floor(diff / (1000*60*60*24));
+    document.getElementById("contador").innerHTML =
+    `Estamos juntos há ${dias} dias 💖`;
+},1000);
+
+// MENSAGENS
+const mensagens = {
+    msg1: "Suzana... você é o melhor presente da minha vida ❤️",
+    msg2: "Cada momento com você é único e especial 💖",
+    msg3: "Eu amo cada detalhe seu 😍",
+    msg4: "Quero viver tudo com você pra sempre 💍"
+};
+
+function abrirMensagem(tipo){
+    document.getElementById("home").style.display = "none";
+    document.getElementById("mensagem").style.display = "block";
+    digitar(mensagens[tipo]);
+}
+
+function voltar(){
+    document.getElementById("mensagem").style.display = "none";
+    document.getElementById("home").style.display = "block";
+}
+
+// efeito digitação
+function digitar(texto){
+    let i = 0;
+    const el = document.getElementById("texto");
+    el.innerHTML = "";
+
+    const intervalo = setInterval(()=>{
+        el.innerHTML += texto.charAt(i);
+        i++;
+        if(i >= texto.length){
+            clearInterval(intervalo);
+        }
+    }, 50);
+}
+
+// 💖 corações
+function criarCoracao(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20+20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+}
+setInterval(criarCoracao, 300);
+
+// ✨ brilhos (AGORA FUNCIONANDO)
+function criarBrilho(){
+    const b = document.createElement("div");
+    b.className = "sparkle";
+    b.style.left = Math.random()*100 + "vw";
+    b.style.top = "100vh";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),3000);
+}
+setInterval(criarBrilho, 200);
+
+</script>
+
+</body>
+</html>
